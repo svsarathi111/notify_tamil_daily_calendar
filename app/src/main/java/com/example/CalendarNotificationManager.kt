@@ -25,6 +25,7 @@ object CalendarNotificationManager {
     private const val REQ_PREV_MONTH = 104
     private const val REQ_NEXT_MONTH = 105
     private const val REQ_OPEN_ZOOM = 106
+    private const val REQ_REPOST = 107
 
     fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -153,6 +154,9 @@ object CalendarNotificationManager {
         }
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setDeleteIntent(
+    createActionPendingIntent(context, CalendarActionReceiver.ACTION_REPOST, REQ_REPOST)
+)
             .setSmallIcon(R.drawable.ic_stat_calendar)
             .setContentTitle(context.getString(R.string.notif_collapsed_title, date.formatDisplay()))
             .setContentText(context.getString(R.string.notif_collapsed_subtitle))
