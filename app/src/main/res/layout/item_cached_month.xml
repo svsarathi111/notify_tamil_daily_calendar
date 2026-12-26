@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="7dp"
+    android:paddingBottom="7dp">
+
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:contentDescription="@string/section_offline"
+        android:src="@drawable/ic_check_circle" />
+
+    <TextView
+        android:id="@+id/tv_month_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:textColor="@color/ink_primary"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/tv_month_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@color/success_container"
+        android:paddingStart="8dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="2dp"
+        android:textColor="@color/success_green"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

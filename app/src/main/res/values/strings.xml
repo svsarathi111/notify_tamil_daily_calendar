@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Tamil Calendar</string>
+    <string name="notification_channel_name">Daily Tamil Calendar</string>
+    <string name="notification_channel_description">Persistent daily Tamil calendar sheet with quick day and month navigation.</string>
+
+    <string name="subtitle_app">Daily sheet in your notification shade</string>
+    <string name="section_notification">Persistent Notification</string>
+    <string name="notification_toggle_title">Show Calendar Notification</string>
+    <string name="notification_toggle_subtitle_on">Pinned with day &amp; month tap controls</string>
+    <string name="notification_toggle_subtitle_off">Turn on to pin today\'s sheet in the shade</string>
+    <string name="permission_banner_title">Notification permission required</string>
+    <string name="permission_banner_body">Allow notifications on Android 13+ so the daily calendar sheet can stay pinned in your shade.</string>
+    <string name="permission_grant_button">Allow Notifications</string>
+
+    <string name="section_preview">Today\'s Sheet Preview</string>
+    <string name="preview_open_zoom">Full Screen</string>
+    <string name="preview_refresh">Refresh Month</string>
+    <string name="preview_placeholder">Tap Refresh or wait for the current month to finish caching.</string>
+
+    <string name="section_offline">Offline Cache</string>
+    <string name="cache_status_idle">Ready to cache monthly sheets</string>
+    <string name="cache_status_downloading">Downloading %1$s (%2$d/%3$d)…</string>
+    <string name="cache_status_year_downloading">Downloading full year %1$d…</string>
+    <string name="cache_status_complete">%1$d days cached across %2$d months</string>
+    <string name="cache_status_error">Unable to reach tamildailycalendar.com. Check connection.</string>
+    <string name="download_full_year_button">Download Full Year (365 Days)</string>
+    <string name="download_current_month_button">Cache Current Month</string>
+    <string name="cancel_download_button">Cancel Download</string>
+    <string name="cached_months_header">Cached Months (%1$d)</string>
+    <string name="cached_months_empty">No months downloaded yet. The current month fetches automatically on launch.</string>
+    <string name="month_entry_format">%1$s %2$d — %3$d sheets</string>
+
+    <string name="notif_prev_month">&lt;&lt; Prev Month</string>
+    <string name="notif_zoom">Zoom</string>
+    <string name="notif_next_month">Next Month &gt;&gt;</string>
+    <string name="notif_collapsed_title">Tamil Calendar • %1$s</string>
+    <string name="notif_collapsed_subtitle">Expand to view full sheet • Tap to zoom</string>
+    <string name="notif_loading_sheet">Fetching %1$s…</string>
+    <string name="notif_offline_missing">Not cached yet for %1$s. Connect once to download.</string>
+    <string name="notif_zone_prev_desc">Previous day</string>
+    <string name="notif_zone_today_desc">Jump to today</string>
+    <string name="notif_zone_next_desc">Next day</string>
+    <string name="notif_calendar_image_desc">Tamil Daily Calendar Sheet</string>
+
+    <string name="fullscreen_prev_day">Prev Day</string>
+    <string name="fullscreen_today">Today</string>
+    <string name="fullscreen_next_day">Next Day</string>
+    <string name="fullscreen_close_desc">Close full screen</string>
+    <string name="fullscreen_reset_zoom_desc">Reset zoom</string>
+    <string name="fullscreen_hint">Pinch to zoom • Double-tap to toggle zoom</string>
+    <string name="fullscreen_missing">Calendar sheet for %1$s is not cached yet.</string>
+    <string name="fullscreen_retry">Download Month</string>
+
+    <string name="midnight_schedule_note">Auto-resets to today every midnight</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Tamil Calendar",
+  "description": "Daily Tamil Calendar full-sheet images inside a persistent interactive notification shade with offline monthly caching and pinch-to-zoom.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

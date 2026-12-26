@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/notif_expanded_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/notif_sheet_bg"
+    android:orientation="vertical">
+
+    <!-- Calendar Sheet Image with 3 Transparent Tap Zones (Prev Day / Today / Next Day) -->
+    <FrameLayout
+        android:id="@+id/calendar_image_container"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="@color/notif_sheet_bg">
+
+        <ImageView
+            android:id="@+id/iv_calendar_sheet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/notif_calendar_image_desc"
+            android:paddingStart="4dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="4dp"
+            android:paddingBottom="2dp"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/tv_notif_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:paddingStart="24dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="12dp"
+            android:textColor="@color/ink_secondary"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <!-- Three invisible tap zones overlaying the sheet -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:weightSum="100">
+
+            <FrameLayout
+                android:id="@+id/zone_prev_day"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="33"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:contentDescription="@string/notif_zone_prev_desc"
+                android:focusable="true" />
+
+            <FrameLayout
+                android:id="@+id/zone_today"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="34"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:contentDescription="@string/notif_zone_today_desc"
+                android:focusable="true" />
+
+            <FrameLayout
+                android:id="@+id/zone_next_day"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="33"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:contentDescription="@string/notif_zone_next_desc"
+                android:focusable="true" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Thin divider -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/notif_bar_divider" />
+
+    <!-- Compact Fast Navigation Bottom Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:background="@color/notif_bar_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="4dp"
+        android:weightSum="3.2">
+
+        <TextView
+            android:id="@+id/btn_prev_month"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1.15"
+            android:background="@drawable/bg_notif_nav_button"
+            android:clickable="true"
+            android:ellipsize="end"
+            android:focusable="true"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/notif_prev_month"
+            android:textColor="@color/notif_button_text"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_zoom"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="0.9"
+            android:background="@drawable/bg_notif_zoom_pill"
+            android:clickable="true"
+            android:ellipsize="end"
+            android:focusable="true"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/notif_zoom"
+            android:textColor="@color/notif_zoom_text"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_next_month"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1.15"
+            android:background="@drawable/bg_notif_nav_button"
+            android:clickable="true"
+            android:ellipsize="end"
+            android:focusable="true"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/notif_next_month"
+            android:textColor="@color/notif_button_text"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

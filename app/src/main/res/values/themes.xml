@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/vermilion_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/vermilion_container</item>
+        <item name="colorOnPrimaryContainer">@color/ink_primary</item>
+        <item name="colorSecondary">@color/saffron_accent</item>
+        <item name="colorOnSecondary">@color/ink_primary</item>
+        <item name="colorSecondaryContainer">@color/saffron_container</item>
+        <item name="colorOnSecondaryContainer">@color/ink_primary</item>
+        <item name="android:colorBackground">@color/cream_surface</item>
+        <item name="colorSurface">@color/cream_surface</item>
+        <item name="colorSurfaceContainerLow">@color/paper_card</item>
+        <item name="colorSurfaceContainer">@color/paper_card</item>
+        <item name="colorOutline">@color/warm_outline</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.TamilCalendar.Fullscreen" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/saffron_accent</item>
+        <item name="android:windowBackground">@color/fullscreen_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

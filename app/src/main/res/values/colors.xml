@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tamil Daily Calendar Heritage Palette -->
+    <color name="vermilion_primary">#FF8C2C13</color>
+    <color name="vermilion_dark">#FF661E0B</color>
+    <color name="vermilion_container">#FFFCE8E3</color>
+    <color name="saffron_accent">#FFE6A12E</color>
+    <color name="saffron_container">#FFFFF1D6</color>
+    <color name="cream_surface">#FFFFFBF4</color>
+    <color name="paper_card">#FFFFFFFF</color>
+    <color name="warm_outline">#FFE6D5C7</color>
+    <color name="ink_primary">#FF231814</color>
+    <color name="ink_secondary">#FF6B5349</color>
+    <color name="success_green">#FF1B6E3A</color>
+    <color name="success_container">#FFE4F5EA</color>
+    <color name="error_red">#FFB3261E</color>
+    <color name="error_container">#FFFCEAEA</color>
+
+    <color name="notif_bar_bg">#FFFAF3EA</color>
+    <color name="notif_bar_divider">#FFE2D2C3</color>
+    <color name="notif_button_text">#FF8C2C13</color>
+    <color name="notif_zoom_bg">#FF8C2C13</color>
+    <color name="notif_zoom_text">#FFFFFFFF</color>
+    <color name="notif_sheet_bg">#FFFFFFFF</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="fullscreen_bg">#FF141110</color>
+    <color name="fullscreen_scrim">#CC1B1513</color>
+</resources>
