@@ -1,6 +1,8 @@
 package com.example
 
 import android.Manifest
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -10,6 +12,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -41,6 +44,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var framePreview: FrameLayout
     private lateinit var btnOpenFullscreen: MaterialButton
     private lateinit var btnRefreshMonth: MaterialButton
+    private lateinit var btnPinWidget: MaterialButton
     private lateinit var tvCacheStatus: TextView
     private lateinit var progressCache: LinearProgressIndicator
     private lateinit var btnDownloadYear: MaterialButton
@@ -131,6 +135,7 @@ class MainActivity : AppCompatActivity() {
         framePreview = findViewById(R.id.frame_preview)
         btnOpenFullscreen = findViewById(R.id.btn_open_fullscreen)
         btnRefreshMonth = findViewById(R.id.btn_refresh_month)
+        btnPinWidget = findViewById(R.id.btn_pin_widget)
         tvCacheStatus = findViewById(R.id.tv_cache_status)
         progressCache = findViewById(R.id.progress_cache)
         btnDownloadYear = findViewById(R.id.btn_download_year)
@@ -185,6 +190,25 @@ class MainActivity : AppCompatActivity() {
 
         btnCancelDownload.setOnClickListener {
             downloadJob?.cancel()
+        }
+
+        btnPinWidget.setOnClickListener {
+            requestPinCalendarWidget()
+        }
+    }
+
+    private fun requestPinCalendarWidget() {
+        val manager = AppWidgetManager.getInstance(this)
+        val provider = ComponentName(this, CalendarWidgetProvider::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && manager != null && manager.isRequestPinAppWidgetSupported) {
+            val requested = manager.requestPinAppWidget(provider, null, null)
+            Toast.makeText(
+                this,
+                if (requested) R.string.widget_pin_requested else R.string.widget_pin_unsupported,
+                Toast.LENGTH_LONG
+            ).show()
+        } else {
+            Toast.makeText(this, R.string.widget_pin_unsupported, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -246,6 +270,7 @@ class MainActivity : AppCompatActivity() {
                     is MonthCacheResult.Success -> {
                         refreshTodayPreview()
                         refreshCachedMonthsUi()
+                        CalendarWidgetProvider.updateAll(this@MainActivity, repository.getViewedDate())
                         if (repository.isNotificationEnabled()) {
                             CalendarNotificationManager.showOrUpdate(
                                 this@MainActivity,
@@ -293,6 +318,7 @@ class MainActivity : AppCompatActivity() {
 
                 refreshTodayPreview()
                 refreshCachedMonthsUi()
+                CalendarWidgetProvider.updateAll(this@MainActivity, repository.getViewedDate())
                 if (repository.isNotificationEnabled()) {
                     CalendarNotificationManager.showOrUpdate(this@MainActivity, repository.getViewedDate())
                 }

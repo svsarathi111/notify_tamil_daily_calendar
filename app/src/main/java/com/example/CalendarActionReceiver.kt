@@ -32,11 +32,7 @@ class CalendarActionReceiver : BroadcastReceiver() {
                     }
                 }
             }
-            ACTION_REPOST -> {
-    if (repository.isNotificationEnabled()) {
-        CalendarNotificationManager.showOrUpdate(appContext, repository.getViewedDate())
-    }
-}
+
             ACTION_PREV_DAY,
             ACTION_TODAY,
             ACTION_NEXT_DAY,
@@ -69,33 +65,40 @@ class CalendarActionReceiver : BroadcastReceiver() {
         repository: CalendarRepository,
         date: CalendarDate
     ) {
+        val notifEnabled = repository.isNotificationEnabled()
         val cached = repository.getCachedFile(date)
         if (cached != null) {
-            CalendarNotificationManager.showOrUpdate(context, date)
+            CalendarWidgetProvider.updateAll(context, date)
+            if (notifEnabled) {
+                CalendarNotificationManager.showOrUpdate(context, date)
+            }
             return
         }
 
-        // Immediately reflect date change in notification while fetching the missing month
-        CalendarNotificationManager.showOrUpdate(
-            context = context,
-            date = date,
-            statusOverride = context.getString(R.string.notif_loading_sheet, date.formatMonthYear())
-        )
+        // Immediately reflect date change while fetching the missing month
+        val loadingMsg = context.getString(R.string.notif_loading_sheet, date.formatMonthYear())
+        CalendarWidgetProvider.updateAll(context, date, statusOverride = loadingMsg)
+        if (notifEnabled) {
+            CalendarNotificationManager.showOrUpdate(context, date, statusOverride = loadingMsg)
+        }
 
         val result = repository.ensureMonthCached(date.year, date.month)
         val activeDate = repository.getViewedDate()
         if (activeDate == date) {
             when (result) {
                 is MonthCacheResult.Success -> {
-                    CalendarNotificationManager.showOrUpdate(context, date)
+                    CalendarWidgetProvider.updateAll(context, date)
+                    if (notifEnabled) {
+                        CalendarNotificationManager.showOrUpdate(context, date)
+                    }
                 }
 
                 is MonthCacheResult.Failure -> {
-                    CalendarNotificationManager.showOrUpdate(
-                        context = context,
-                        date = date,
-                        statusOverride = context.getString(R.string.notif_offline_missing, date.formatDisplay())
-                    )
+                    val missingMsg = context.getString(R.string.notif_offline_missing, date.formatDisplay())
+                    CalendarWidgetProvider.updateAll(context, date, statusOverride = missingMsg)
+                    if (notifEnabled) {
+                        CalendarNotificationManager.showOrUpdate(context, date, statusOverride = missingMsg)
+                    }
                 }
             }
         }
@@ -108,7 +111,7 @@ class CalendarActionReceiver : BroadcastReceiver() {
         const val ACTION_PREV_MONTH = "com.example.action.PREV_MONTH"
         const val ACTION_NEXT_MONTH = "com.example.action.NEXT_MONTH"
         const val ACTION_MIDNIGHT_RESET = "com.example.action.MIDNIGHT_RESET"
-        const val ACTION_REPOST = "com.example.action.REPOST"
+
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     }
 }

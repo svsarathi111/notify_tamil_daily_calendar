@@ -109,6 +109,7 @@ class FullScreenCalendarActivity : AppCompatActivity() {
     private fun navigateTo(date: CalendarDate) {
         currentDate = date
         repository.setViewedDate(date)
+        CalendarWidgetProvider.updateAll(this, date)
         if (repository.isNotificationEnabled()) {
             CalendarNotificationManager.showOrUpdate(this, date)
         }
@@ -154,6 +155,7 @@ class FullScreenCalendarActivity : AppCompatActivity() {
                     zoomImageView.setImageBitmap(bitmap)
                     zoomImageView.visibility = View.VISIBLE
                     layoutState.visibility = View.GONE
+                    CalendarWidgetProvider.updateAll(this@FullScreenCalendarActivity, date)
                     if (repository.isNotificationEnabled()) {
                         CalendarNotificationManager.showOrUpdate(this@FullScreenCalendarActivity, date)
                     }

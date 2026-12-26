@@ -29,6 +29,7 @@ class MidnightResetWorker(
             repository.ensureMonthCached(today.year, today.month)
         }
 
+        CalendarWidgetProvider.updateAll(applicationContext, today)
         if (repository.isNotificationEnabled()) {
             CalendarNotificationManager.showOrUpdate(applicationContext, today)
         }

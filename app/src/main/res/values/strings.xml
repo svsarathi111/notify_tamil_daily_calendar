@@ -42,6 +42,13 @@
     <string name="notif_zone_next_desc">Next day</string>
     <string name="notif_calendar_image_desc">Tamil Daily Calendar Sheet</string>
 
+    <string name="widget_description">Full-width Tamil Daily Calendar sheet with day/month navigation and pinch-to-zoom.</string>
+    <string name="widget_card_title">Home Screen Widget</string>
+    <string name="widget_card_subtitle">Full-width resizable sheet with zero gutter, plus the same day, month, and Zoom controls.</string>
+    <string name="widget_pin_button">Add Widget to Home Screen</string>
+    <string name="widget_pin_requested">Follow the prompt to place the widget on your home screen.</string>
+    <string name="widget_pin_unsupported">Long-press your home screen and choose Widgets → Tamil Calendar to add it.</string>
+
     <string name="fullscreen_prev_day">Prev Day</string>
     <string name="fullscreen_today">Today</string>
     <string name="fullscreen_next_day">Next Day</string>
