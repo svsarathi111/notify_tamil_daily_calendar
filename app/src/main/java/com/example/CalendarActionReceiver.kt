@@ -32,7 +32,11 @@ class CalendarActionReceiver : BroadcastReceiver() {
                     }
                 }
             }
-
+            ACTION_REPOST -> {
+    if (repository.isNotificationEnabled()) {
+        CalendarNotificationManager.showOrUpdate(appContext, repository.getViewedDate())
+    }
+}
             ACTION_PREV_DAY,
             ACTION_TODAY,
             ACTION_NEXT_DAY,
@@ -104,7 +108,7 @@ class CalendarActionReceiver : BroadcastReceiver() {
         const val ACTION_PREV_MONTH = "com.example.action.PREV_MONTH"
         const val ACTION_NEXT_MONTH = "com.example.action.NEXT_MONTH"
         const val ACTION_MIDNIGHT_RESET = "com.example.action.MIDNIGHT_RESET"
-
+        const val ACTION_REPOST = "com.example.action.REPOST"
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     }
 }
